@@ -57,7 +57,6 @@ public class MainActivity extends AppCompatActivity {
                         marka_text = String.valueOf(marka.getText());
                         kraj_text = String.valueOf(kraj.getText());
                         cena_text = Double.parseDouble(String.valueOf(cena.getText()));
-
                         samochodyBazaDanych.zwrocSamochodyDao().wstawSamochody(new Samochody(model_text, marka_text, cena_text, kraj_text));
                         arrayAdapter.notifyDataSetChanged();
                     }
@@ -84,15 +83,14 @@ public class MainActivity extends AppCompatActivity {
                         marka_text = String.valueOf(marka.getText());
                         kraj_text = String.valueOf(kraj.getText());
                         cena_text = Double.parseDouble(String.valueOf(cena.getText()));
-
                         wszystkieSamochodyList.get(id_wybor).setCena(cena_text);
                         wszystkieSamochodyList.get(id_wybor).setModel(model_text);
                         wszystkieSamochodyList.get(id_wybor).setMarka(marka_text);
                         wszystkieSamochodyList.get(id_wybor).setKraj(kraj_text);
-
                         arrayAdapter.notifyDataSetChanged();
                         samochodyBazaDanych.zwrocSamochodyDao().zaktualizuj(wszystkieSamochodyList.get(id_wybor));
                     }
+
                 }
         );
     }
